@@ -1,0 +1,58 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: rgb(67, 64, 64);
+  color: white;
+}
+header * {
+  margin: 0;
+  padding: 0;
+}
+header {
+  min-height: 120px;
+  max-height: max-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  background-color: rgb(11, 2, 75);
+}
+nav {
+  width: 100%;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: row;
+}
+nav ul {
+  width: 300px;
+  /* background-color: darkcyan; */
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+nav ul li {
+  list-style: none;
+}
+.link {
+  text-decoration: none;
+}
+
+.collegeLinks {
+  text-decoration: none;
+  font-size: 40px;
+  margin: 30px;
+  font-weight: bold;
+}
+ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+ul li {
+  margin: 3px;
+}
+.error {
+  outline: 2px solid red;
+}
