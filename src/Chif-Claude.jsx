@@ -1,19 +1,30 @@
 import React from "react";
 import { FaCrown } from "react-icons/fa";
+import ClaudeRecipe from "./ClaudeRecipe";
+import IngredientsIist from "./IngredientsIist";
 export default function ChifClaude() {
-  const [isRespieShown,isSetRespieShown]=React.useState(false)
-  function respieShown(){
-    isSetRespieShown(prevVal => !prevVal)
+  const [isRespieShown, isSetRespieShown] = React.useState(false);
+  const [Ingredients, setIngredients] = React.useState([]);
+  const [inputValue, setInputValue] = React.useState(""); // Add state for input
+
+  function respieShown() {
+    isSetRespieShown((prevVal) => !prevVal);
   }
-  const [Ingredients, setIngredents] = React.useState([]);
-  const IngredentsListItem = Ingredients.map((Ingredent) => (
-    <li key={Ingredent}>{Ingredent}</li>
+
+  const IngredentsListItem = Ingredients.map((Ingredent, index) => (
+    <li key={index}>{Ingredent}</li>
   ));
-  function addIngredient(formData) {
-    
-    const newIngredient = formData.get("ingredent");
-    setIngredents((prevIngredients) => [...prevIngredients, newIngredient]);
+
+  // Use onSubmit instead of action
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    if (inputValue.trim() !== "") {
+      setIngredients((prevIngredients) => [...prevIngredients, inputValue]);
+      setInputValue(""); // Clear input
+    }
   }
+
   return (
     <div>
       <header>
@@ -30,6 +41,7 @@ export default function ChifClaude() {
           <h1>Chif Claude</h1>
         </div>
       </header>
+
       <div
         className="formContainer"
         style={{
@@ -39,18 +51,19 @@ export default function ChifClaude() {
           padding: "20px 40px",
         }}
       >
-        <form action={addIngredient}>
+        {/* CHANGE: onSubmit instead of action */}
+        <form onSubmit={handleSubmit}>
           <input
-            style={{
-              padding: "5px 25px",
-            }}
+            style={{ padding: "5px 25px" }}
             type="text"
             name="ingredent"
-            id=""
+            value={inputValue} // Controlled input
+            onChange={(e) => setInputValue(e.target.value)} // Update state
             placeholder="e.g orange"
           />
           <button
             className="addBtn"
+            type="submit" // Add type="submit"
             style={{
               padding: "5px 25px",
               backgroundColor: "black",
@@ -60,66 +73,14 @@ export default function ChifClaude() {
             + Add Ingredent
           </button>
         </form>
-      
       </div>
-      
-      {Ingredients.length>0&&<section className="recipeSection">
-      <h2 style={{ marginLeft: "30px", fontSize: "50px" }}>
-        Ingredients on hand :
-      </h2>
-      <ul style={{
-      color: "white",
-      display: "block",
-      padding: "10px",
-      marginLeft:'20px'
-    }}>
-      {IngredentsListItem}
-    </ul>
-    {Ingredients.length>2&&<div
-        className="recipeContainer"
-        style={{ backgroundColor: "darkblue", height: "200px",display:'flex',alignItems:'center',justifyContent:'center',gap:'20px' }}
-      >
-        <div className="recipeox">
-          <h3>Ready for a Recipy?</h3>
-          <p>Generate A Recipe from your list of ingredients</p>
-        </div>
-        <div className="getRecipe">
-          <button style={{marginTop:'40px'}} onClick={respieShown}>Get Recipe</button>
-        </div>
-      </div>}
-      </section>}
-      {isRespieShown&&<section>
-    <h2>Chef Claude Recommends:</h2>
-    <article className="suggested-recipe-container" aria-live="polite">
-        <p>Based on the ingredients you have available, I would recommend making a simple a delicious <strong>Beef Bolognese Pasta</strong>. Here is the recipe:</p>
-        <h3>Beef Bolognese Pasta</h3>
-        <strong>Ingredients:</strong>
-        <ul>
-            <li>1 lb. ground beef</li>
-            <li>1 onion, diced</li>
-            <li>3 cloves garlic, minced</li>
-            <li>2 tablespoons tomato paste</li>
-            <li>1 (28 oz) can crushed tomatoes</li>
-            <li>1 cup beef broth</li>
-            <li>1 teaspoon dried oregano</li>
-            <li>1 teaspoon dried basil</li>
-            <li>Salt and pepper to taste</li>
-            <li>8 oz pasta of your choice (e.g., spaghetti, penne, or linguine)</li>
-        </ul>
-        <strong>Instructions:</strong>
-        <ol>
-            <li>Bring a large pot of salted water to a boil for the pasta.</li>
-            <li>In a large skillet or Dutch oven, cook the ground beef over medium-high heat, breaking it up with a wooden spoon, until browned and cooked through, about 5-7 minutes.</li>
-            <li>Add the diced onion and minced garlic to the skillet and cook for 2-3 minutes, until the onion is translucent.</li>
-            <li>Stir in the tomato paste and cook for 1 minute.</li>
-            <li>Add the crushed tomatoes, beef broth, oregano, and basil. Season with salt and pepper to taste.</li>
-            <li>Reduce the heat to low and let the sauce simmer for 15-20 minutes, stirring occasionally, to allow the flavors to meld.</li>
-            <li>While the sauce is simmering, cook the pasta according to the package instructions. Drain the pasta and return it to the pot.</li>
-            <li>Add the Bolognese sauce to the cooked pasta and toss to combine.</li>
-            <li>Serve hot, garnished with additional fresh basil or grated Parmesan cheese if desired.</li>
-        </ol>
-    </article>
-</section>}
+
+      {/* Rest of your JSX remains the same */}
+      {Ingredients.length > 0 && (
+        <IngredientsIist Ingredients={Ingredients} respieShown={respieShown} />
+      )}
+
+      {isRespieShown && <ClaudeRecipe />}
     </div>
   );
 }
